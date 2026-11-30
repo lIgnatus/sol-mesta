@@ -50,6 +50,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
   #submitSurvey{justify-self:end;white-space:normal;text-align:center;padding:9px 14px}
 }
 .collection-status{margin:0 0 1rem;padding:.75rem 1rem;border-left:3px solid #b14d22;background:#f4e8e0;color:#37263e;font-size:1rem;line-height:1.45}
+.collection-status{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.collection-status span{flex:1 1 220px}.form-entry{display:inline-block;padding:12px 18px;border-radius:6px;background:#37263e;color:#fff;text-decoration:none;font-weight:650}.form-entry:hover,.form-entry:focus-visible{background:#614560}.form-entry:focus-visible{outline:3px solid #9b431e;outline-offset:2px}
 </style></head><body>
 <header><div class="wrap mast"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="192" height="216" viewBox="0 0 192 216" role="img"><title>Соль места. С, О и Л на гранях куба</title>
 <path d="M96 8 182.6 58 182.6 158 96 208 9.4 158 9.4 58Z" fill="#37263E"/>
@@ -63,7 +64,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 </svg><span>СОЛЬ<br>МЕСТА</span></div><span class="place"><i data-icon="pin"></i> Красноусольский</span></div></header>
 <main class="wrap">
 <div class="intro"><div><h1>Мои места в Красноусольском</h1><p>Какие места в селе вам дороги? Поделитесь своей историей и расскажите, каким вы хотите видеть парк «Юность». Анкета для жителей села. Имя и адрес не нужны.</p></div></div>
-<aside class="collection-status" aria-label="Статус опроса">Пока можно посмотреть вопросы и попробовать карту. Сбор ответов ещё не начался.</aside>
+<aside class="collection-status" aria-label="Статус опроса"><a class="form-entry" href="https://docs.google.com/forms/d/e/1FAIpQLSddpDXxUagvMWRkFas04zZShuMUqnLA76bF8fcJpWH1towDcQ/viewform">Заполнить анкету</a><span>Ответы собираем через Google Форму. Ниже можно посмотреть вопросы и попробовать интерактивную карту.</span></aside>
 <nav aria-label="Разделы анкеты" id="stages"></nav>
 <div id="pageMessage" aria-live="polite" tabindex="-1"></div>
 <form id="survey" novalidate autocomplete="off">
@@ -188,8 +189,8 @@ function addQuestions(){
     }
     const actions=el('div','bottom-nav');actions.append(button('Назад','text-btn',()=>jump(index-1)));
     if(index===3){
-      actions.append(el('span','status','Сбор ответов ещё не начался. Ваши ответы не сохраняются.'));
-      const save=el('button','primary','Приём ответов закрыт');save.type='submit';save.id='submitSurvey';save.disabled=!collecting;actions.append(save);
+      actions.append(el('span','status','Это просмотр вопросов. Чтобы передать свои ответы организаторам, заполните Google Форму.'));
+      const link=el('a','form-entry','Перейти в Google Форму');link.href='https://docs.google.com/forms/d/e/1FAIpQLSddpDXxUagvMWRkFas04zZShuMUqnLA76bF8fcJpWH1towDcQ/viewform';actions.append(link);
     }else actions.append(button('Дальше →','primary',()=>next()));
     section.append(list,actions);$('questionSections').append(section);
   });
